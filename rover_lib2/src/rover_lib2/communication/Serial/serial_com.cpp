@@ -124,6 +124,7 @@ std::optional<std::string> SerialCom::serialRead()
         if (std::chrono::steady_clock::now() - _lastLogDC > LOGGER_THROTTLE_MS)
         {
             LOG_ERROR(Logger::Nodes::SerialCom, "Cannot read: serial port is inactive");
+            _lastLogDC = std::chrono::steady_clock::now();
         }
         return std::nullopt;
     }
@@ -143,7 +144,7 @@ std::optional<std::string> SerialCom::serialRead()
 
         if (std::chrono::steady_clock::now() > deadline)
         {
-            LOG_ERROR(Logger::Nodes::SerialCom, "Readin request timed out waiting for full frame");
+            LOG_ERROR(Logger::Nodes::SerialCom, "Reading request timed out waiting for full frame");
             return std::nullopt;
         }
 

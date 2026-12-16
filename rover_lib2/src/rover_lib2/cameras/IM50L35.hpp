@@ -46,7 +46,7 @@ namespace IM50L35
         CURL* curl = curl_easy_init();
         if (!curl)
         {
-            LOG_ERROR(Logger::Nodes::IM50L35, "Could not intialise CURL");
+            LOG_ERROR(Logger::Nodes::IM50L35, "Could not initialise CURL");
             curl_global_cleanup();
             return;
         }

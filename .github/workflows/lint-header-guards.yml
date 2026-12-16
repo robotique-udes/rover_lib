@@ -43,7 +43,7 @@ jobs:
             rover_lib2/src/rover_lib2 \
             rover_can2/src/rover_can2"
 
-          eval $script_cmd || true
+          eval $script_cmd
 
           echo "=== Checking for formatting changes... ==="
           if git diff --quiet; then

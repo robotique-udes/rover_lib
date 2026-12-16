@@ -32,6 +32,7 @@ namespace MotorDrivers
     {
         static constexpr float FULL_STOP_CMD = 0.0F;
         static constexpr float COAST_STOPPED_ERROR_TOLERANCE = 0.001F;
+        static constexpr float BRAKE_STOPPED_ERROR_TOLERANCE = 0.001F;
 
       public:
         DRV8251A(PwmGenerator1T& pwmA_, PwmGenerator2T& pwmB_, bool reversed_, eBrakeMode brakeMode_ = eBrakeMode::BRAKE):
@@ -67,7 +68,8 @@ namespace MotorDrivers
                     // so stop accidentally fell into the forward path. While the
                     // result (both at 0%) was numerically correct, it was semantically
                     // wrong and fragile (e.g. if FULL_STOP_CMD ever changes).
-                    if (_goalCmd == FULL_STOP_CMD)
+                    bool stopped = IN_ERROR(_goalCmd, BRAKE_STOPPED_ERROR_TOLERANCE, FULL_STOP_CMD);
+                    if (stopped)
                     {
                         LOG_DEBUG(Logger::Nodes::DRV8251A, "BRAKE STOP | A: 0, B: 0");
                         _pwmA.setDutyCycle(FULL_STOP_CMD);  // IN1 = 0 |
@@ -200,6 +202,11 @@ namespace MotorDrivers
         void setMaxVoltage(float alim_, float maxVoltage_)
         {
             float absAlim = std::abs(alim_);
+            if (absAlim == 0.0F)
+            {
+                this->setMaxCmd(0.0F);
+                return;
+            }
             float absMaxVoltage = std::clamp(std::abs(maxVoltage_), 0.0F, absAlim);
             this->setMaxCmd((absMaxVoltage / absAlim) * MotorDrivers::MAX_CMD_OPEN_LOOP);
         }
