@@ -12,6 +12,16 @@
     {
       "name": "Émile Savoie",
       "email": "save1403@usherbrooke.ca",
+      "maintainer": false
+    },
+    {
+      "name": "Anibal Arango",
+      "email": "araa2876@usherbrooke.ca",
+      "maintainer": true
+    },
+    {
+      "name": "Charles-Éloi Lafond",
+      "email": "lafc6481@usherbrooke.ca",
       "maintainer": true
     }
   ],
